@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Find Nearest Pandle – Siliguri</title>
+<style>
+  :root{
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --primary-light:#dbeafe;
+    --accent:#0891b2;
+    --bg:#f5f7fb;
+    --card-bg:#ffffff;
+    --text:#1e293b;
+    --text-muted:#64748b;
+    --border:#e2e8f0;
+    --success:#16a34a;
+    --warning:#b45309;
+    --warning-bg:#fef3c7;
+    --radius:16px;
+    --shadow:0 2px 8px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+    --shadow-hover:0 8px 24px rgba(15,23,42,0.12);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    font-family:'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:40px;
+  }
+
+  /* HEADER */
+  header{
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    color:#fff;
+    padding:28px 20px 32px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .header-inner{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .logo{
+    width:52px;
+    height:52px;
+    flex-shrink:0;
+    background:rgba(255,255,255,0.18);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .logo svg{width:30px;height:30px;}
+  header h1{
+    font-size:1.5rem;
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+  header p{
+    font-size:0.92rem;
+    opacity:0.92;
+    margin-top:2px;
+  }
+
+  .notice-bar{
+    max-width:1200px;
+    margin:14px auto 0;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:0.8rem;
+    line-height:1.4;
+  }
+
+  /* LAYOUT */
+  .container{
+    max-width:1200px;
+    margin:24px auto 0;
+    padding:0 16px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  @media(min-width:900px){
+    .container{
+      grid-template-columns:400px 1fr;
+      align-items:start;
+    }
+  }
+
+  .card{
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px;
+  }
+
+  /* TABS */
+  .tabs{
+    display:flex;
+    background:#eef2f9;
+    border-radius:12px;
+    padding:4px;
+    margin-bottom:18px;
+  }
+  .tab-btn{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:11px 8px;
+    font-size:0.92rem;
+    font-weight:600;
+    color:var(--text-muted);
+    border-radius:9px;
+    cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .tab-btn.active{
+    background:var(--card-bg);
+    color:var(--primary);
+    box-shadow:0 2px 6px rgba(15,23,42,0.1);
+  }
+
+  /* SEARCH */
+  .search-wrap{
+    position:relative;
+    margin-bottom:14px;
+  }
+  .search-wrap input{
+    width:100%;
+    padding:12px 14px 12px 40px;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    font-size:0.95rem;
+    outline:none;
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+    background:#fafbfc;
+  }
+  .search-wrap input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px var(--primary-light);
+    background:#fff;
+  }
+  .search-icon{
+    position:absolute;
+    left:13px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--text-muted);
+    font-size:1rem;
+    pointer-events:none;
+  }
+
+  .filter-row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  select{
+    flex:1;
+    min-width:120px;
+    padding:9px 10px;
+    border:1.5px solid var(--border);
+    border-radius:9px;
+    font-size:0.85rem;
+    background:#fafbfc;
+    color:var(--text);
+    cursor:pointer;
+    outline:none;
+  }
+  select:focus{border-color:var(--primary);}
+
+  .locate-btn{
+    width:100%;
+    padding:13px;
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:0.95rem;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:background 0.2s ease, transform 0.1s ease;
+    margin-bottom:16px;
+  }
+  .locate-btn:hover{background:var(--primary-dark);}
+  .locate-btn:active{transform:scale(0.98);}
+  .locate-btn:disabled{opacity:0.6;cursor:not-allowed;}
+
+  .status-msg{
+    padding:10px 12px;
+    border-radius:9px;
+    font-size:0.85rem;
+    margin-bottom:14px;
+    display:none;
+  }
+  .status-msg.show{display:block;}
+  .status-msg.error{background:#fee2e2;color:#b91c1c;}
+  .status-msg.success{background:#dcfce7;color:#15803d;}
+  .status-msg.info{background:var(--primary-light);color:var(--primary-dark);}
+
+  /* LIST */
+  .list-header{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--text-muted);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .location-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    max-height:520px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .location-list::-webkit-scrollbar{width:6px;}
+  .location-list::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px;}
+
+  .loc-item{
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:12px 14px;
+    cursor:pointer;
+    transition:all 0.15s ease;
+    background:#fff;
+  }
+  .loc-item:hover{
+    border-color:var(--primary);
+    box-shadow:var(--shadow-hover);
+    transform:translateY(-1px);
+  }
+  .loc-item.selected{
+    border-color:var(--primary);
+    background:var(--primary-light);
+  }
+  .loc-name{font-weight:700;font-size:0.95rem;margin-bottom:2px;}
+  .loc-area{color:var(--primary);font-size:0.8rem;font-weight:600;margin-bottom:2px;}
+  .loc-address{color:var(--text-muted);font-size:0.8rem;}
+
+  .empty-state{
+    text-align:center;
+    padding:32px 16px;
+    color:var(--text-muted);
+  }
+  .empty-state .icon{font-size:2rem;margin-bottom:8px;}
+  .empty-state p{font-size:0.9rem;}
+
+  /* RIGHT PANEL */
+  .right-panel{display:flex;flex-direction:column;gap:20px;}
+
+  .selected-card{
+    display:none;
+  }
+  .selected-card.show{display:block;}
+
+  .selected-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .selected-badge{
+    display:inline-block;
+    background:var(--primary);
+    color:#fff;
+    font-size:0.7rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:8px;
+  }
+  .selected-name{font-size:1.25rem;font-weight:700;margin-bottom:4px;}
+  .selected-detail-row{
+    display:flex;
+    gap:8px;
+    font-size:0.88rem;
+    color:var(--text-muted);
+    margin-top:4px;
+    align-items:flex-start;
+  }
+  .selected-detail-row b{color:var(--text);font-weight:600;}
+
+  .action-btns{
+    display:flex;
+    gap:10px;
+    margin-top:14px;
+    flex-wrap:wrap;
+  }
+  .btn-secondary{
+    padding:10px 16px;
+    border-radius:9px;
+    border:1.5px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    font-weight:600;
+    font-size:0.85rem;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .btn-secondary:hover{border-color:var(--primary);color:var(--primary);}
+
+  /* VISUAL MAP-LIKE PANEL */
+  .visual-panel{
+    position:relative;
+    background:radial-gradient(circle at 50% 40%, #eef4ff 0%, #f8fafc 70%);
+    border-radius:14px;
+    padding:30px 16px;
+    min-height:180px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    border:1.5px dashed #cbd5e1;
+    margin-top:14px;
+  }
+  .visual-note{
+    position:absolute;
+    top:8px;
+    right:12px;
+    font-size:0.68rem;
+    color:var(--text-muted);
+    font-style:italic;
+  }
+  .node{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    font-size:0.7rem;
+    color:var(--text-muted);
+    max-width:90px;
+    text-align:center;
+  }
+  .node-dot{
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 5px rgba(8,145,178,0.15);
+  }
+  .node.center .node-dot{
+    width:22px;height:22px;
+    background:var(--primary);
+    box-shadow:0 0 0 7px rgba(37,99,235,0.18);
+  }
+  .node.center{color:var(--primary);font-weight:700;font-size:0.75rem;}
+  .node-line{
+    height:2px;
+    width:36px;
+    background:repeating-linear-gradient(90deg, #94a3b8 0 6px, transparent 6px 10px);
+  }
+
+  /* RESULTS */
+  .results-header{
+    font-size:1.05rem;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .results-sub{
+    font-size:0.82rem;
+    color:var(--text-muted);
+    margin-bottom:16px;
+  }
+  .rank-tag{
+    font-size:0.7rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+
+  .result-card{
+    border:1.5px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:12px;
+    transition:all 0.2s ease;
+    background:#fff;
+  }
+  .result-card:hover{
+    box-shadow:var(--shadow-hover);
+    border-color:var(--primary);
+  }
+  .result-card.nearest{
+    border-color:var(--success);
+    background:#f0fdf4;
+  }
+  .result-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .result-name{font-weight:700;font-size:1rem;}
+  .result-area{font-size:0.82rem;color:var(--primary);font-weight:600;margin-top:2px;}
+  .result-address{font-size:0.82rem;color:var(--text-muted);margin-top:4px;}
+  .distance-pill{
+    background:var(--primary);
+    color:#fff;
+    font-weight:700;
+    font-size:0.82rem;
+    padding:6px 12px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .result-card.nearest .distance-pill{background:var(--success);}
+  .walking-note{
+    font-size:0.72rem;
+    color:var(--text-muted);
+    font-style:italic;
+    margin-top:8px;
+  }
+  .result-actions{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+  .btn-small{
+    padding:8px 14px;
+    border-radius:8px;
+    border:none;
+    font-size:0.82rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.15s ease;
+  }
+  .btn-select{
+    background:var(--primary);
+    color:#fff;
+  }
+  .btn-select:hover{background:var(--primary-dark);}
+  .btn-directions{
+    background:#fff;
+    border:1.5px solid var(--border);
+    color:var(--text);
+  }
+  .btn-directions:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* NOTICE */
+  .accuracy-notice{
+    background:var(--warning-bg);
+    border:1.5px solid #fde68a;
+    color:var(--warning);
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:0.82rem;
+    line-height:1.5;
+    margin-top:20px;
+    max-width:1200px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .accuracy-notice-wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 16px;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--text-muted);
+    font-size:0.78rem;
+    margin-top:24px;
+    padding:0 16px;
+  }
+
+  @media(max-width:899px){
+    .container{padding:0 12px;}
+    header{padding:22px 14px 26px;}
+    header h1{font-size:1.25rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 6.72 11.09 7.01 11.34a1.5 1.5 0 0 0 1.98 0C13.28 21.09 20 15.25 20 10c0-4.42-3.58-8-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" fill="white"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Find Nearest Pandle</h1>
+      <p>Find nearby Pandle locations in Siliguri</p>
+    </div>
+  </div>
+  <div class="notice-bar">
+    📌 Location data is stored locally in this app. Verify locations before visiting.
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- LEFT: SEARCH + LIST -->
+  <div class="card">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabLocationBtn" onclick="switchTab('location')">📍 My Location</button>
+      <button class="tab-btn" id="tabSelectBtn" onclick="switchTab('select')">📋 Select Pandle</button>
+    </div>
+
+    <!-- MY LOCATION TAB -->
+    <div id="tabLocationPanel">
+      <button class="locate-btn" id="useLocationBtn" onclick="useCurrentLocation()">
+        📍 Use My Location
+      </button>
+      <div class="status-msg" id="locationStatus"></div>
+    </div>
+
+    <!-- SELECT PANDLE TAB -->
+    <div id="tabSelectPanel" style="display:none;">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search Pandle or area…" oninput="renderLocations()" />
+      </div>
+      <div class="filter-row">
+        <select id="sortSelect" onchange="renderLocations()">
+          <option value="alpha">Sort: A–Z</option>
+          <option value="area">Sort: By Area</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="list-header">All Pandle Locations (<span id="listCount">0</span>)</div>
+    <div class="location-list" id="locationList"></div>
+  </div>
+
+  <!-- RIGHT: SELECTED + RESULTS -->
+  <div class="right-panel">
+
+    <div class="card selected-card" id="selectedCard">
+      <span class="selected-badge" id="selectedBadge">Selected Pandle</span>
+      <div class="selected-header">
+        <div>
+          <div class="selected-name" id="selName">—</div>
+          <div class="selected-detail-row"><b>Area:</b>&nbsp;<span id="selArea">—</span></div>
+          <div class="selected-detail-row"><b>Address:</b>&nbsp;<span id="selAddress">—</span></div>
+          <div class="selected-detail-row"><b>Coordinates:</b>&nbsp;<span id="selCoords">—</span></div>
+        </div>
+      </div>
+      <div class="action-btns">
+        <button class="btn-secondary" id="directionsBtn" onclick="openDirections()">🧭 Directions</button>
+      </div>
+
+      <div class="visual-panel" id="visualPanel">
+        <span class="visual-note">Visual layout only — not a real map</span>
+      </div>
+    </div>
+
+    <div class="card" id="resultsCard">
+      <div class="results-header" id="resultsHeader">Select a Pandle or use your location</div>
+      <div class="results-sub" id="resultsSub">Nearby Pandle locations will appear here.</div>
+
+      <div class="filter-row" id="distanceFilterRow" style="display:none;">
+        <select id="distanceFilter" onchange="renderNearestResults()">
+          <option value="all">Distance: All</option>
+          <option value="1">Within 1 km</option>
+          <option value="2">Within 2 km</option>
+          <option value="5">Within 5 km</option>
+        </select>
+      </div>
+
+      <div id="resultsContainer"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="accuracy-notice-wrap">
+  <div class="accuracy-notice">
+    ⚠️ This app uses locally stored location data and does not use live location APIs. Distances are calculated mathematically from stored coordinates. Please verify the Pandle address before travelling.
+  </div>
+</div>
+
+<footer>Find Nearest Pandle · Siliguri · Offline demo app</footer>
+
+<script>
+/* =========================================================
+   LOCAL PANDLE DATABASE — DEMO DATA
+   ---------------------------------------------------------
+   These are PLACEHOLDER / DEMO entries only. They are NOT
+   verified real Pandle locations in Siliguri. Replace this
+   array with verified real data whenever it becomes available.
+
+   To add a new Pandle, just copy an object below and change
+   the values. Keep "id" unique.
+========================================================= */
+const pandleLocations = [
+  {
+    id: 1,
+    name: "Pandle Location 1 (Demo)",
+    area: "Sevoke Road",
+    address: "Near Sevoke Road Crossing, Siliguri, West Bengal",
+    latitude: 26.7156,
+    longitude: 88.4200
+  },
+  {
+    id: 2,
+    name: "Pandle Location 2 (Demo)",
+    area: "Hill Cart Road",
+    address: "Hill Cart Road, Siliguri, West Bengal",
+    latitude: 26.7196,
+    longitude: 88.4100
+  },
+  {
+    id: 3,
+    name: "Pandle Location 3 (Demo)",
+    area: "Sevoke More",
+    address: "Sevoke More Junction, Siliguri, West Bengal",
+    latitude: 26.7247,
+    longitude: 88.4271
+  },
+  {
+    id: 4,
+    name: "Pandle Location 4 (Demo)",
+    area: "Bagha Jatin Colony",
+    address: "Bagha Jatin Colony, Siliguri, West Bengal",
+    latitude: 26.7088,
+    longitude: 88.4051
+  },
+  {
+    id: 5,
+    name: "Pandle Location 5 (Demo)",
+    area: "Matigara",
+    address: "Matigara Main Road, Siliguri, West Bengal",
+    latitude: 26.7514,
+    longitude: 88.3924
+  },
+  {
+    id: 6,
+    name: "Pandle Location 6 (Demo)",
+    area: "Pradhan Nagar",
+    address: "Pradhan Nagar, Siliguri, West Bengal",
+    latitude: 26.7132,
+    longitude: 88.4321
+  },
+  {
+    id: 7,
+    name: "Pandle Location 7 (Demo)",
+    area: "Champasari",
+    address: "Champasari Road, Siliguri, West Bengal",
+    latitude: 26.6890,
+    longitude: 88.3980
+  },
+  {
+    id: 8,
+    name: "Pandle Location 8 (Demo)",
+    area: "Khalpara",
+    address: "Khalpara Market Area, Siliguri, West Bengal",
+    latitude: 26.7085,
+    longitude: 88.4285
+  }
+];
+
+/* =========================================================
+   STATE
+========================================================= */
+let currentTab = 'location';       // 'location' or 'select'
+let selectedPandleId = null;       // currently selected pandle (Select mode)
+let userCoords = null;             // { lat, lng } from geolocation
+let lastResultsMode = null;        // 'user' or 'pandle'
+
+/* =========================================================
+   UTILITY: HAVERSINE DISTANCE (returns km)
+========================================================= */
+function calculateDistance(lat1, lon1, lat2, lon2) {
+  if ([lat1, lon1, lat2, lon2].some(v => v === null || v === undefined || isNaN(v))) {
+    return null;
+  }
+  const R = 6371; // Earth radius in km
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+function toRad(deg) { return deg * (Math.PI / 180); }
+
+function formatDistance(km) {
+  if (km === null) return "Distance unavailable";
+  if (km < 1) return Math.round(km * 1000) + " m away";
+  return km.toFixed(2) + " km away";
+}
+
+/* =========================================================
+   TAB SWITCHING
+========================================================= */
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tabLocationBtn').classList.toggle('active', tab === 'location');
+  document.getElementById('tabSelectBtn').classList.toggle('active', tab === 'select');
+  document.getElementById('tabLocationPanel').style.display = tab === 'location' ? 'block' : 'none';
+  document.getElementById('tabSelectPanel').style.display = tab === 'select' ? 'block' : 'none';
+
+  // reset results view when switching
+  if (tab === 'location') {
+    selectedPandleId = null;
+    document.getElementById('selectedCard').classList.remove('show');
+    if (userCoords) {
+      lastResultsMode = 'user';
+      renderNearestResults();
+    } else {
+      resetResultsPanel("Use your location", "Tap “Use My Location” to find the nearest Pandle to you.");
+    }
+  } else {
+    userCoords = null;
+    if (selectedPandleId) {
+      lastResultsMode = 'pandle';
+      renderNearestResults();
+    } else {
+      resetResultsPanel("Select a Pandle", "Choose a Pandle from the list to see nearby locations.");
+    }
+  }
+  renderLocations();
+}
+
+function resetResultsPanel(headerText, subText) {
+  document.getElementById('resultsHeader').textContent = headerText;
+  document.getElementById('resultsSub').textContent = subText;
+  document.getElementById('distanceFilterRow').style.display = 'none';
+  document.getElementById('resultsContainer').innerHTML = '';
+}
+
+/* =========================================================
+   RENDER: LOCATION LIST (left panel)
+========================================================= */
+function searchLocations(list) {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!query) return list;
+  return list.filter(p =>
+    p.name.toLowerCase().includes(query) ||
+    p.area.toLowerCase().includes(query) ||
+    p.address.toLowerCase().includes(query)
+  );
+}
+
+function sortLocations(list) {
+  const sortBy = document.getElementById('sortSelect') ? document.getElementById('sortSelect').value : 'alpha';
+  const sorted = [...list];
+  if (sortBy === 'area') {
+    sorted.sort((a, b) => a.area.localeCompare(b.area));
+  } else {
+    sorted.sort((a, b) => a.name.localeCompare(b.name));
+  }
+  return sorted;
+}
+
+function renderLocations() {
+  const listEl = document.getElementById('locationList');
+  listEl.innerHTML = '';
+
+  if (!pandleLocations || pandleLocations.length === 0) {
+    document.getElementById('listCount').textContent = '0';
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🗂️</div>
+        <p>No Pandle locations are stored yet. Add entries to the pandleLocations array.</p>
+      </div>`;
+    return;
+  }
+
+  let list = [...pandleLocations];
+  if (currentTab === 'select') {
+    list = searchLocations(list);
+    list = sortLocations(list);
+  } else {
+    list = sortLocations(list);
+  }
+
+  document.getElementById('listCount').textContent = pandleLocations.length;
+
+  if (list.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🔍</div>
+        <p>No matching Pandle found. Try a different search term.</p>
+      </div>`;
+    return;
+  }
+
+  list.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'loc-item' + (p.id === selectedPandleId ? ' selected' : '');
+    div.onclick = () => selectPandle(p.id);
+    div.innerHTML = `
+      <div class="loc-name">${escapeHTML(p.name)}</div>
+      <div class="loc-area">${escapeHTML(p.area)}</div>
+      <div class="loc-address">${escapeHTML(p.address)}</div>
+    `;
+    listEl.appendChild(div);
+  });
+}
+
+function escapeHTML(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* =========================================================
+   SELECT A PANDLE
+========================================================= */
+function selectPandle(id) {
+  const pandle = pandleLocations.find(p => p.id === id);
+  if (!pandle) return;
+
+  // if user was on "My Location" tab, switch to Select mode automatically
+  if (currentTab !== 'select') {
+    switchTab('select');
+  }
+
+  selectedPandleId = id;
+  userCoords = null;
+  lastResultsMode = 'pandle';
+
+  const hasCoords = isValidCoord(pandle.latitude) && isValidCoord(pandle.longitude);
+
+  document.getElementById('selectedCard').classList.add('show');
+  document.getElementById('selectedBadge').textContent = 'Selected Pandle';
+  document.getElementById('selName').textContent = pandle.name;
+  document.getElementById('selArea').textContent = pandle.area || '—';
+  document.getElementById('selAddress').textContent = pandle.address || '—';
+  document.getElementById('selCoords').textContent = hasCoords
+    ? `${pandle.latitude.toFixed(4)}, ${pandle.longitude.toFixed(4)}`
+    : 'Not available';
+
+  renderLocations();
+  renderNearestResults();
+}
+
+function isValidCoord(v) {
+  return typeof v === 'number' && !isNaN(v);
+}
+
+/* =========================================================
+   USER'S CURRENT LOCATION
+========================================================= */
+function useCurrentLocation() {
+  const statusEl = document.getElementById('locationStatus');
+  const btn = document.getElementById('useLocationBtn');
+
+  statusEl.className = 'status-msg show info';
+  statusEl.textContent = '⏳ Requesting your location…';
+
+  if (!navigator.geolocation) {
+    statusEl.className = 'status-msg show error';
+    statusEl.textContent = '⚠️ Your browser does not support geolocation. Please select a Pandle manually.';
+    return;
+  }
+
+  btn.disabled = true;
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      btn.disabled = false;
+      userCoords = {
+        lat: position.coords.latitude,
+        lng: position.coords.longitude
+      };
+      selectedPandleId = null;
+      lastResultsMode = 'user';
+
+      statusEl.className = 'status-msg show success';
+      statusEl.textContent = `✅ Location found (${userCoords.lat.toFixed(4)}, ${userCoords.lng.toFixed(4)})`;
+
+      document.getElementById('selectedCard').classList.add('show');
+      document.getElementById('selectedBadge').textContent = 'Your Location';
+      document.getElementById('selName').textContent = 'Your Current Location';
+      document.getElementById('selArea').textContent = '—';
+      document.getElementById('selAddress').textContent = 'Based on device GPS/browser location';
+      document.getElementById('selCoords').textContent = `${userCoords.lat.toFixed(4)}, ${userCoords.lng.toFixed(4)}`;
+      document.getElementById('directionsBtn').style.display = 'none';
+
+      renderNearestResults();
+    },
+    (error) => {
+      btn.disabled = false;
+      statusEl.className = 'status-msg show error';
+      if (error.code === error.PERMISSION_DENIED) {
+        statusEl.textContent = '⚠️ Location permission denied. You can still select a Pandle manually from the “Select Pandle” tab.';
+      } else {
+        statusEl.textContent = '⚠️ Could not retrieve your location. Please try again or select a Pandle manually.';
+      }
+    }
+  );
+}
+
+/* =========================================================
+   FIND NEAREST PANDLE / RENDER RESULTS
+========================================================= */
+function findNearestPandle(refLat, refLon, excludeId) {
+  return pandleLocations
+    .filter(p => p.id !== excludeId)
+    .map(p => {
+      const dist = (isValidCoord(p.latitude) && isValidCoord(p.longitude) && isValidCoord(refLat) && isValidCoord(refLon))
+        ? calculateDistance(refLat, refLon, p.latitude, p.longitude)
+        : null;
+      return { ...p, distance: dist };
+    });
+}
+
+function renderNearestResults() {
+  document.getElementById('directionsBtn').style.display =
+    (lastResultsMode === 'pandle') ? 'inline-flex' : 'none';
+
+  const container = document.getElementById('resultsContainer');
+  const header = document.getElementById('resultsHeader');
+  const sub = document.getElementById('resultsSub');
+  const filterRow = document.getElementById('distanceFilterRow');
+
+  if (pandleLocations.length === 0) {
+    resetResultsPanel("No data available", "The Pandle database is currently empty.");
+    return;
+  }
+
+  let refLat, refLon, refName, excludeId;
+
+  if (lastResultsMode === 'user' && userCoords) {
+    refLat = userCoords.lat;
+    refLon = userCoords.lng;
+    refName = "Your Location";
+    excludeId = null;
+  } else if (lastResultsMode === 'pandle' && selectedPandleId) {
+    const p = pandleLocations.find(x => x.id === selectedPandleId);
+    if (!p) { resetResultsPanel("Select a Pandle", "Choose a Pandle to see nearby locations."); return; }
+    refLat = p.latitude;
+    refLon = p.longitude;
+    refName = p.name;
+    excludeId = p.id;
+  } else {
+    resetResultsPanel("No selection yet", "Use your location or select a Pandle to see nearby results.");
+    return;
+  }
+
+  if (!isValidCoord(refLat) || !isValidCoord(refLon)) {
+    header.textContent = `Pandle near ${refName}`;
+    sub.textContent = '';
+    filterRow.style.display = 'none';
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">📭</div>
+        <p>This Pandle has no stored coordinates, so nearby distances cannot be calculated.</p>
+      </div>`;
+    renderVisualPanel(refName, []);
+    return;
+  }
+
+  let results = findNearestPandle(refLat, refLon, excludeId);
+
+  // apply distance filter
+  const filterVal = document.getElementById('distanceFilter').value;
+  filterRow.style.display = 'flex';
+  if (filterVal !== 'all') {
+    const maxKm = parseFloat(filterVal);
+    results = results.filter(r => r.distance !== null && r.distance <= maxKm);
+  }
+
+  // sort nearest first (nulls last)
+  results.sort((a, b) => {
+    if (a.distance === null) return 1;
+    if (b.distance === null) return -1;
+    return a.distance - b.distance;
+  });
+
+  header.textContent = `Pandle near ${refName}`;
+  sub.textContent = `${results.length} location${results.length !== 1 ? 's' : ''} found, sorted nearest to farthest.`;
+
+  if (results.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">📭</div>
+        <p>No nearby Pandle found within this range. Try a wider distance filter.</p>
+      </div>`;
+    renderVisualPanel(refName, []);
+    return;
+  }
+
+  const rankLabels = ["Nearest", "Second nearest", "Third nearest"];
+
+  container.innerHTML = '';
+  results.forEach((r, index) => {
+    const card = document.createElement('div');
+    card.className = 'result-card' + (index === 0 ? ' nearest' : '');
+    const rankTag = rankLabels[index] || `#${index + 1} nearest`;
+
+    card.innerHTML = `
+      <div class="rank-tag">${rankTag}</div>
+      <div class="result-top">
+        <div>
+          <div class="result-name">${escapeHTML(r.name)}</div>
+          <div class="result-area">${escapeHTML(r.area)}</div>
+          <div class="result-address">${escapeHTML(r.address)}</div>
+        </div>
+        <div class="distance-pill">${formatDistance(r.distance)}</div>
+      </div>
+      <div class="walking-note">📏 Straight-line distance — actual walking/road distance may vary.</div>
+      <div class="result-actions">
+        <button class="btn-small btn-select" onclick="selectPandle(${r.id})">Select</button>
+        <button class="btn-small btn-directions" onclick="openDirectionsFor(${r.id})">🧭 Directions</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  renderVisualPanel(refName, results.slice(0, 5));
+}
+
+/* =========================================================
+   VISUAL "MAP-LIKE" RELATIONSHIP PANEL (no real map/API)
+========================================================= */
+function renderVisualPanel(centerName, nearbyList) {
+  const panel = document.getElementById('visualPanel');
+  panel.innerHTML = `<span class="visual-note">Visual layout only — not a real map</span>`;
+
+  const centerNode = document.createElement('div');
+  centerNode.className = 'node center';
+  centerNode.innerHTML = `<div class="node-dot"></div><div>${escapeHTML(truncate(centerName, 16))}</div>`;
+  panel.appendChild(centerNode);
+
+  nearbyList.forEach(item => {
+    const line = document.createElement('div');
+    line.className = 'node-line';
+    panel.appendChild(line);
+
+    const node = document.createElement('div');
+    node.className = 'node';
+    node.innerHTML = `
+      <div class="node-dot"></div>
+      <div>${escapeHTML(truncate(item.name, 16))}</div>
+      <div>${formatDistance(item.distance)}</div>
+    `;
+    panel.appendChild(node);
+  });
+
+  if (nearbyList.length === 0) {
+    const msg = document.createElement('div');
+    msg.style.fontSize = '0.78rem';
+    msg.style.color = 'var(--text-muted)';
+    msg.textContent = 'No nearby points to display.';
+    panel.appendChild(msg);
+  }
+}
+
+function truncate(str, len) {
+  if (!str) return '';
+  return str.length > len ? str.slice(0, len - 1) + '…' : str;
+}
+
+/* =========================================================
+   DIRECTIONS (external maps search URL — no API used)
+========================================================= */
+function openDirections() {
+  if (lastResultsMode === 'pandle' && selectedPandleId) {
+    openDirectionsFor(selectedPandleId);
+  }
+}
+
+function openDirectionsFor(id) {
+  const p = pandleLocations.find(x => x.id === id);
+  if (!p) return;
+
+  try {
+    let url;
+    if (isValidCoord(p.latitude) && isValidCoord(p.longitude)) {
+      url = `https://www.google.com/maps/search/?api=1&query=${p.latitude},${p.longitude}`;
+    } else if (p.address) {
+      const query = encodeURIComponent(p.address + ', Siliguri');
+      url = `https://www.google.com/maps/search/?api=1&query=${query}`;
+    } else {
+      alert('Open address manually: ' + (p.address || p.name));
+      return;
+    }
+    window.open(url, '_blank');
+  } catch (e) {
+    alert('Open address manually: ' + (p.address || p.name));
+  }
+}
+
+/* =========================================================
+   INIT
+========================================================= */
+function init() {
+  renderLocations();
+  resetResultsPanel("Use your location", "Tap “Use My Location” to find the nearest Pandle to you, or switch to “Select Pandle”.");
+  document.getElementById('directionsBtn').style.display = 'none';
+}
+init();
+</script>
+</body>
+</html>
